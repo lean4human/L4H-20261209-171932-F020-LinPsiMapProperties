@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171932-F020-LinPsiMapProperties",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, take $A,X,B\\in\\mathbb C^{n\\times n}$ such that $\\begin{pmatrix}A&X\\\\ X^*&B\\end{pmatrix}$ is positive semidefinite. Define $\\Psi(T)=2(\\operatorname{tr}T)I_n-T$, where $I_n$ is the identity matrix and $X^*$ is the conjugate transpose of $X$.\n\nDoes the block matrix $\\begin{pmatrix}\\Psi(A)&\\Psi(X)\\\\ \\Psi(X^*)&\\Psi(B)\\end{pmatrix}$ always have both the a-property and the g-property? In other words, do both inequalities\n\n$$\n2s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)+\\Psi(B)),\n\\qquad\ns_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)\\#\\Psi(B))\n$$\n\nhold for every $j=1,\\ldots,n$?",
+          "title": "Lin’s Example 3.6 on the a-property and g-property of the map Ψ",
+          "value": "The problem asks for matching-index bounds by the ordered eigenvalues of the diagonal sum and geometric mean for blocks transformed by Ψ. These bounds specify individual singular values beyond the products of leading singular values supplied by the positive partial transpose criterion."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，取 $A,X,B\\in\\mathbb C^{n\\times n}$，使得 $\\begin{pmatrix}A&X\\\\ X^*&B\\end{pmatrix}$ 为半正定矩阵。定义 $\\Psi(T)=2(\\operatorname{tr}T)I_n-T$，其中 $I_n$ 为单位矩阵，$X^*$ 为 $X$ 的共轭转置。\n\n块矩阵 $\\begin{pmatrix}\\Psi(A)&\\Psi(X)\\\\ \\Psi(X^*)&\\Psi(B)\\end{pmatrix}$ 是否总具有 a 性质与 g 性质？也就是说，对每个 $j=1,\\ldots,n$，以下两个不等式是否都成立？\n\n$$\n2s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)+\\Psi(B)),\n\\qquad\ns_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)\\#\\Psi(B)).\n$$",
+          "title": "林明华例 3.6 中映射 Ψ 的 a 性质与 g 性质",
+          "value": "本题逐项比较 Ψ 变换后非对角块的奇异值与对角块之和及其几何平均的特征值，把正偏转置条件给出的前若干项乘积界细化为同序号的奇异值界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minghua Lin"
+        ],
+        "locator": "arXiv:1609.08231v1, §3, p. 7, Example 3.6 and the shared setup immediately before Example 3.5. See Definition 1.1(iii)–(iv), p. 2, and §5, p. 11, first item (†).",
+        "path": "README.md",
+        "prior_credit": "Minghua Lin posed the two comparisons and reported the positive partial transpose property using the approach of reference [14]. The Omega Institute’s TrureTuring project formally proved both comparisons for every dimension and index in D5.S3.Quantum.Matrix.LinPsiMap.result.",
+        "revision": "22bd852e9226293e4f40a94607836e83976c0635",
+        "sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86"
+      },
+      "state": "preparing",
+      "target_digest": "ac8619193c8cc5bae46333c46ed173525dcafbf30b4cec7529653742059fc615"
+    }
+  }
 }
