@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the index type Fin 0 is empty. At n = 1 its sole index is the first spectral position. Block positivity permits zero diagonal blocks at every size.",
+      "clause": "block-domain",
+      "conclusion": "Under block positivity the target asks both Ψ comparisons at every index, using the same triple for the arithmetic and geometric estimates.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ gives equal-sized complex square blocks. The lower left entry Xᴴ is conjugate transpose, as in the shared input on page 7.",
+      "dependencies": "Mathlib provides complex matrices, the conjugate transpose, the block construction, and the predicate PosSemidef on the full block.",
+      "hypotheses": "The single structural premise is positivity of the complete block fromBlocks A X Xᴴ B. It admits singular or zero diagonal blocks and arbitrary off-diagonal blocks compatible with positivity.",
+      "nonvacuity": "At n = 1 the triple A = X = B = [1] satisfies the premise since the full two-by-two block is positive semidefinite with eigenvalues two and zero.",
+      "quantifiers": "For each positive size the paper ranges over every triple of complex square blocks of that size. Lean quantifies every natural size and every triple on Fin n.",
+      "scope_and_credit": "The block premise comes from the paragraph shared by Examples 3.5 and 3.6 of Minghua Lin’s 2016 preprint. This entry follows the Ψ map in Example 3.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula takes zero to zero and is defined on singular arguments. For size one the trace equals the only entry and Ψ is the identity.",
+      "clause": "psi-map",
+      "conclusion": "The upper-right Ψ(X) supplies the singular values in both inequalities. The diagonal images Ψ(A) and Ψ(B) supply the sum and the geometric mean.",
+      "definitions": "In Lean (2 * T.trace) • 1 - T scales the identity by twice the complex trace and subtracts T. Trace conjugation gives Ψ(Xᴴ) = Ψ(X)ᴴ.",
+      "dependencies": "Mathlib’s matrix trace and complex scalar action implement the formula. The fixed upstream result uses its own psi on the same blocks.",
+      "hypotheses": "The trace map accepts arbitrary complex input, including X. The complete original block is positive semidefinite. Lin derives the transformed block’s PPT property in Example 3.6.",
+      "nonvacuity": "The positive one-by-one input [1] maps to [1], so the admitted block A = X = B = [1] has a nonzero transformed off-diagonal entry.",
+      "quantifiers": "The definition acts on every complex square matrix at the chosen dimension. It is applied to each of A, X, X conjugate-transposed, and B in the transformed block.",
+      "scope_and_credit": "The coefficient two and the minus sign belong to Lin’s Example 3.6. Example 3.5 uses the distinct map T + tr(T) I and has its own g-property question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiset retains repeated values and zeros. The finite index is empty when n is zero and indexes the sole value when n is one.",
+      "clause": "ordered-spectra",
+      "conclusion": "A singular value and its comparison eigenvalue have the same ordered index in each inequality, as required by Definition 1.1(iii) and (iv).",
+      "definitions": "Lean takes square roots of the eigenvalues of TᴴT and sorts the resulting multiset in descending order. Hermitian eigenvalues use the descending enumeration eigenvalues₀.",
+      "dependencies": "Mathlib supplies isHermitian_mul_conjTranspose_self, the Hermitian eigenvalue enumeration, and multiset sorting with the order relation ≥.",
+      "hypotheses": "T may be any complex square matrix for singular values. The two eigenvalue terms use Hermitian witnesses supplied by positivity of the transformed sum and mean.",
+      "nonvacuity": "For a nonzero scalar T, taking the square root of the scalar TᴴT gives its modulus, the single singular value used by both comparisons.",
+      "quantifiers": "Each j in the paper’s range 1 through n corresponds to natural value j minus one in Fin n. The same value is cast into Fin (Fintype.card (Fin n)) for all spectral terms.",
+      "scope_and_credit": "The ordering conventions are stated on page 1 of Lin’s preprint. The spectral lists in the two comparisons implement the individual positions in Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either transformed input is zero the target expression is zero. The extension from above in the paper also gives zero, as the positive definite means with an εI argument tend to zero.",
+      "clause": "geometric-mean",
+      "conclusion": "The right side of the g inequality uses the ordered eigenvalue of exactly the matrix geometric mean on every transformed pair allowed by the premise.",
+      "definitions": "For positive definite P and Q, half powers of P⁻¹ in the target give P⁻¹/² inside and P¹/² outside, yielding the first-argument expression for the symmetric geometric mean.",
+      "dependencies": "Mathlib supplies inverse and continuous functional calculus. The fixed result’s mean_psi_posSemidef handles both zero cases and then uses geometricMean_riccati on the positive definite pair.",
+      "hypotheses": "Both principal diagonal blocks are positive semidefinite. For any nonzero such block T, Ψ(T) is positive definite because its least eigenvalue is at least tr(T) > 0.",
+      "nonvacuity": "The source premise admits nonzero diagonal blocks and zero diagonal blocks. In each case the transformed mean is defined and Hermitian, so a witness for its spectrum exists.",
+      "quantifiers": "The geometric mean takes two matrices of the same size. Every use in the target takes P = Ψ(A), Q = Ψ(B) from a block satisfying the source premise.",
+      "scope_and_credit": "Lin’s pages 1–2 give the positive definite mean using the second argument as base and extend it by a joint limit. Symmetry identifies the two base choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either diagonal block vanishes, positivity forces X = 0. The arithmetic right side is then an eigenvalue of a positive semidefinite sum and can equal zero.",
+      "clause": "a-property",
+      "conclusion": "The first conjunct puts 2 s_j(Ψ(X)) on the left of ≤ and the eigenvalue of Ψ(A) + Ψ(B) on the right, exactly as in Definition 1.1(iii).",
+      "definitions": "P and Q are Ψ(A) and Ψ(B). Lean uses 2 times the ordered singular value of Ψ(X) and the ordered Hermitian eigenvalue of P + Q.",
+      "dependencies": "The formula uses the transformed upper-right block and the ordered Hermitian spectrum of the positive semidefinite sum. The fixed result states this as the first conjunct.",
+      "hypotheses": "The original block is positive semidefinite. Positivity of its diagonal images supplies hSum, and proof irrelevance gives the same eigenvalue for all witnesses of that Hermitian predicate.",
+      "nonvacuity": "At n = 1 with A = X = B = [1], the sum and Ψ(X) are nonzero and the stated bound is the equality two equals two.",
+      "quantifiers": "For every allowed n, A, X, B, and spectral position, the first conjunct compares the matching singular value and eigenvalue at index j.",
+      "scope_and_credit": "Lin states in Example 3.6 that he had been unable to show the a-property. TrureTuring’s pinned result proves it for all admissible inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero diagonal block implies X = 0 and the transformed mean is zero, so this inequality permits equality. Nonzero singular diagonals become positive definite after transformation.",
+      "clause": "g-property",
+      "conclusion": "The second conjunct places s_j(Ψ(X)) ≤ λ_j(Ψ(A) # Ψ(B)) at every index, as required by Definition 1.1(iv) for the transformed block.",
+      "definitions": "The left side is one ordered singular value of Ψ(X). The right side is one ordered eigenvalue of the geometric mean of the two diagonal images.",
+      "dependencies": "The fixed upstream signature uses mean_psi_posSemidef to instantiate the same Hermitian eigenvalue term. Proof irrelevance removes dependence on the choice of witness.",
+      "hypotheses": "Block positivity ensures the geometric mean of the diagonal images is Hermitian. The witness hMean is therefore available for every admissible choice of inputs.",
+      "nonvacuity": "With n = 1 and A = X = B = [1], the mean and the singular value both equal one. The Hermitian witness quantifiers are inhabited.",
+      "quantifiers": "For every permitted block and every j from 1 through n, the second conjunct uses the same index as the first conjunct.",
+      "scope_and_credit": "Lin reports numerical evidence for g in Example 3.6 and recalls the question in §5. TrureTuring’s fixed result supplies the unrestricted matching-index bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "950b033da24907f8fb648b314e96ec30ce8d2b4f8da94ac869af356b67319439",
+  "repository": "lean4human/L4H-20261209-171932-F020-LinPsiMapProperties",
+  "reviewer_operation": "site-review-Cn_s8givAyQ8t8hM-jYrJm1Ey8_ZTGAW5sZIooV4dWw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Lin’s arXiv:1609.08231v1 at the shared hypothesis and Example 3.6 on page 7, the ordering and mean on pages 1–2, Definition 1.1(iii)–(iv) on page 2, and the first item of §5 on page 11. The frozen source and target cover all complex blocks under block positivity, the trace map, each ordered index and both inequality directions. The paper gives the PPT property and records the indexed comparisons as outstanding. The proof citation is the separate complete result in TrureTuring. Both frozen Lean witness types are inhabited for all eligible blocks, including zero diagonal cases.",
+  "source_digest": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86",
+  "target_id": "proposition"
+}
