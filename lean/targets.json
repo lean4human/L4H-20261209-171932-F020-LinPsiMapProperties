@@ -24,6 +24,30 @@
           "value": "本题逐项比较 Ψ 变换后非对角块的奇异值与对角块之和及其几何平均的特征值，把正偏转置条件给出的前若干项乘积界细化为同序号的奇异值界。"
         }
       },
+      "review": {
+        "boundary_cases": "Size zero has no Lean index. The size-one case has one comparison per property. A nonzero positive semidefinite diagonal transforms to a positive definite matrix, and a zero diagonal transforms to zero.",
+        "correspondence": {
+          "conclusion": "Each index has both bounds from the source. The first takes twice the singular value and compares it to the eigenvalue of the sum. The second takes the singular value and compares it to the eigenvalue of the geometric mean.",
+          "correspondence": "The natural size n introduces one empty indexing case at size zero. Shifting the one-based index by one preserves each spectral position in the two conjuncts. The displayed formulas and hypotheses also agree across the decoded English and Chinese publication fields.",
+          "definitions": "The trace reflection acts by 2 tr(T) I − T. The singular values and Hermitian eigenvalues are descending with multiplicities. On the transformed pairs, the Lean inverse-based mean realizes the paper’s positive semidefinite geometric mean.",
+          "hypotheses": "All three blocks are complex square matrices of equal size. The given full block with lower-left X conjugate-transposed is positive semidefinite. The Hermitian witnesses in Lean follow from this premise.",
+          "reviewer": "site-review-Cn_s8givAyQ8t8hM-jYrJm1Ey8_ZTGAW5sZIooV4dWw",
+          "scope": "This target records the two spectral comparisons for Ψ in Example 3.6. The distinct Φ question in Example 3.5 and the further questions in §5 have their own source locations.",
+          "source_statement": "The frozen question is Lin’s Example 3.6 applied to the shared positive semidefinite block immediately before Example 3.5, with both properties expanded from Definition 1.1(iii)–(iv)."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, order, spectral quantities, and continuous functional calculus. The separately cited TrureTuring theorem uses the fixed statement for the entire conjunction.",
+        "domains": "All finite square complex blocks of a common size, with the original block positive semidefinite. Singular and zero diagonal blocks occur in this domain.",
+        "evidence": {
+          "audit_sha256": "0eeac8af93418a8d0a9da242f527bb3296c10b0d96154a7e2030703d4984e40b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "950b033da24907f8fb648b314e96ec30ce8d2b4f8da94ac869af356b67319439"
+        },
+        "nonvacuity": "For example, the one-by-one identity gives A = X = B = [1] and makes the full block positive semidefinite. The two Hermitian witnesses exist from block positivity and depend on the diagonal images.",
+        "preparer": "site-publication-22bd852e9226293e4f40a94607836e83976c0635",
+        "reviewer": "site-review-Cn_s8givAyQ8t8hM-jYrJm1Ey8_ZTGAW5sZIooV4dWw",
+        "source_sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86",
+        "target_digest": "ac8619193c8cc5bae46333c46ed173525dcafbf30b4cec7529653742059fc615"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "22bd852e9226293e4f40a94607836e83976c0635",
         "sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac8619193c8cc5bae46333c46ed173525dcafbf30b4cec7529653742059fc615"
     }
   }

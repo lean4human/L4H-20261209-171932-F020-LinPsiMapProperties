@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, take $A,X,B\\in\\mathbb C^{n\\times n}$ such that $\\begin{pmatrix}A&X\\\\ X^*&B\\end{pmatrix}$ is positive semidefinite.",
+      "id": "block-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ),\n    (fromBlocks A X Xᴴ B).PosSemidef →\n    ∀ j : Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\Psi(T)=2(\\operatorname{tr}T)I_n-T$, where $I_n$ is the identity matrix and $X^*$ is the conjugate transpose of $X$.\n\nDoes the block matrix $\\begin{pmatrix}\\Psi(A)&\\Psi(X)\\\\ \\Psi(X^*)&\\Psi(B)\\end{pmatrix}$ always have both the a-property and the g-property?",
+      "id": "psi-map",
+      "lean_fragment": "def LinPsiExample36.psi {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  (2 * T.trace) • 1 - T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The singular values $s_j$ and Hermitian eigenvalues $\\lambda_j$ are indexed in nonincreasing order, counting multiplicity.",
+      "id": "ordered-spectra",
+      "lean_fragment": "  let values : Multiset ℝ := (Finset.univ : Finset (Fin n)).val.map fun i =>\n    Real.sqrt ((isHermitian_mul_conjTranspose_self T.conjTranspose).eigenvalues i)\n  let sorted := values.sort (· ≥ ·)\n  sorted.get ⟨j.val, by\n    rw [Multiset.length_sort]\n    simpa [values] using j.isLt⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbol $\\#$ denotes the matrix geometric mean. For positive definite $P,Q$, it is $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$. For positive semidefinite $P,Q$ it is the limit along $(P+\\varepsilon I_n,Q+\\varepsilon I_n)$ as $\\varepsilon\\downarrow 0$. The given block positivity allows singular diagonal blocks, including zero blocks.",
+      "id": "geometric-mean",
+      "lean_fragment": "noncomputable def LinPsiExample36.geometricMean {n : ℕ}\n    (P Q : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  let inverse := P⁻¹\n  cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) inverse *\n    cfc (fun x : ℝ => x ^ (1 / 2 : ℝ))\n      (cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) inverse * Q *\n        cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) inverse) *\n    cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) inverse\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)+\\Psi(B)),",
+      "id": "a-property",
+      "lean_fragment": "        (2 * LinPsiExample36.singularValue (LinPsiExample36.psi X) index ≤\n          hSum.eigenvalues₀ index) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)\\#\\Psi(B))\n$$\n\nhold for every $j=1,\\ldots,n$?",
+      "id": "g-property",
+      "lean_fragment": "        (LinPsiExample36.singularValue (LinPsiExample36.psi X) index ≤\n          hMean.eigenvalues₀ index)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22bd852e9226293e4f40a94607836e83976c0635",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full conjunction for arbitrary same-size complex blocks under the original block positivity premise. It uses descending spectra and includes zero diagonal blocks.",
+      "credit": "Minghua Lin raised both comparisons in Example 3.6 of arXiv:1609.08231v1 and reported that the transformed block is PPT. The TrureTuring project proves both comparisons in its pinned LinPsiMap.result.",
+      "motivation": "Positive partial transpose gives bounds on products of the leading singular values. For Lin’s trace reflection the question asks for bounds at each matching spectral position, using both the diagonal sum and the diagonal geometric mean.",
+      "statement": "For each integer $n\\ge 1$, take $A,X,B\\in\\mathbb C^{n\\times n}$ such that $\\begin{pmatrix}A&X\\\\ X^*&B\\end{pmatrix}$ is positive semidefinite. Define $\\Psi(T)=2(\\operatorname{tr}T)I_n-T$, where $I_n$ is the identity matrix and $X^*$ is the conjugate transpose of $X$.\n\nDoes the block matrix $\\begin{pmatrix}\\Psi(A)&\\Psi(X)\\\\ \\Psi(X^*)&\\Psi(B)\\end{pmatrix}$ always have both the a-property and the g-property? In other words, do both inequalities\n\n$$\n2s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)+\\Psi(B)),\n\\qquad\ns_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)\\#\\Psi(B))\n$$\n\nhold for every $j=1,\\ldots,n$?",
+      "title": "Lin’s Example 3.6 on the a-property and g-property of the map Ψ"
+    },
+    "zh": {
+      "contribution": "冻结目标对任意同尺寸复方阵和满足原始半正定条件的完整块矩阵陈述两式的合取，采用降序谱并涵盖零对角块。",
+      "credit": "林明华在 arXiv:1609.08231v1 的例 3.6 提出两项比较，并给出变换后块矩阵的正偏转置性质。TrureTuring 在固定提交的 LinPsiMap.result 中同时证明两式。",
+      "motivation": "正偏转置条件给出前若干奇异值的乘积界。林明华对 Ψ 变换提出两项同序号谱比较，分别用变换后对角块之和及其几何平均控制各个奇异值。",
+      "statement": "对每个正整数 $n$，取 $A,X,B\\in\\mathbb C^{n\\times n}$，使得 $\\begin{pmatrix}A&X\\\\ X^*&B\\end{pmatrix}$ 为半正定矩阵。定义 $\\Psi(T)=2(\\operatorname{tr}T)I_n-T$，其中 $I_n$ 为单位矩阵，$X^*$ 为 $X$ 的共轭转置。\n\n块矩阵 $\\begin{pmatrix}\\Psi(A)&\\Psi(X)\\\\ \\Psi(X^*)&\\Psi(B)\\end{pmatrix}$ 是否总具有 a 性质与 g 性质？也就是说，对每个 $j=1,\\ldots,n$，以下两个不等式是否都成立？\n\n$$\n2s_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)+\\Psi(B)),\n\\qquad\ns_j(\\Psi(X))\\le \\lambda_j(\\Psi(A)\\#\\Psi(B)).\n$$",
+      "title": "林明华例 3.6 中映射 Ψ 的 a 性质与 g 性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171932-F020-LinPsiMapProperties",
+  "review_scope": {
+    "boundary_cases": "Size zero has no Lean index. The size-one case has one comparison per property. A nonzero positive semidefinite diagonal transforms to a positive definite matrix, and a zero diagonal transforms to zero.",
+    "correspondence": {
+      "conclusion": "Each index has both bounds from the source. The first takes twice the singular value and compares it to the eigenvalue of the sum. The second takes the singular value and compares it to the eigenvalue of the geometric mean.",
+      "correspondence": "The natural size n introduces one empty indexing case at size zero. Shifting the one-based index by one preserves each spectral position in the two conjuncts. The displayed formulas and hypotheses also agree across the decoded English and Chinese publication fields.",
+      "definitions": "The trace reflection acts by 2 tr(T) I − T. The singular values and Hermitian eigenvalues are descending with multiplicities. On the transformed pairs, the Lean inverse-based mean realizes the paper’s positive semidefinite geometric mean.",
+      "hypotheses": "All three blocks are complex square matrices of equal size. The given full block with lower-left X conjugate-transposed is positive semidefinite. The Hermitian witnesses in Lean follow from this premise.",
+      "reviewer": "site-review-Cn_s8givAyQ8t8hM-jYrJm1Ey8_ZTGAW5sZIooV4dWw",
+      "scope": "This target records the two spectral comparisons for Ψ in Example 3.6. The distinct Φ question in Example 3.5 and the further questions in §5 have their own source locations.",
+      "source_statement": "The frozen question is Lin’s Example 3.6 applied to the shared positive semidefinite block immediately before Example 3.5, with both properties expanded from Definition 1.1(iii)–(iv)."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, order, spectral quantities, and continuous functional calculus. The separately cited TrureTuring theorem uses the fixed statement for the entire conjunction.",
+    "domains": "All finite square complex blocks of a common size, with the original block positive semidefinite. Singular and zero diagonal blocks occur in this domain.",
+    "nonvacuity": "For example, the one-by-one identity gives A = X = B = [1] and makes the full block positive semidefinite. The two Hermitian witnesses exist from block positivity and depend on the diagonal images.",
+    "preparer": "site-publication-22bd852e9226293e4f40a94607836e83976c0635",
+    "reviewer": "site-review-Cn_s8givAyQ8t8hM-jYrJm1Ey8_ZTGAW5sZIooV4dWw",
+    "source_sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86",
+    "target_digest": "ac8619193c8cc5bae46333c46ed173525dcafbf30b4cec7529653742059fc615"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "arXiv:1609.08231v1, §3, p. 7, Example 3.6 and the shared setup immediately before Example 3.5. See Definition 1.1(iii)–(iv), p. 2, and §5, p. 11, first item (†).",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin posed the two comparisons and reported the positive partial transpose property using the approach of reference [14]. The Omega Institute’s TrureTuring project formally proved both comparisons for every dimension and index in D5.S3.Quantum.Matrix.LinPsiMap.result.",
+    "revision": "22bd852e9226293e4f40a94607836e83976c0635",
+    "sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86"
+  },
+  "source_digest": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86",
+  "sources": {
+    "README.md": {
+      "sha256": "d4f8cfcd4d69e687d03a33ff2ebb4688275e61ce84066864a45f7ec46a938f86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- Lin's trace reflection from Example 3.6. -/\ndef LinPsiExample36.psi {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  (2 * T.trace) • 1 - T\n\n/-- The singular values in nonincreasing order, counted with multiplicity. -/\nnoncomputable def LinPsiExample36.singularValue {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ) (j : Fin (Fintype.card (Fin n))) : ℝ :=\n  let values : Multiset ℝ := (Finset.univ : Finset (Fin n)).val.map fun i =>\n    Real.sqrt ((isHermitian_mul_conjTranspose_self T.conjTranspose).eigenvalues i)\n  let sorted := values.sort (· ≥ ·)\n  sorted.get ⟨j.val, by\n    rw [Multiset.length_sort]\n    simpa [values] using j.isLt⟩\n\n/-- The geometric mean on the transformed diagonal pairs in Example 3.6.\nThe formula uses the inverse of the first input as its base and gives zero if either input is zero. -/\nnoncomputable def LinPsiExample36.geometricMean {n : ℕ}\n    (P Q : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  let inverse := P⁻¹\n  cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) inverse *\n    cfc (fun x : ℝ => x ^ (1 / 2 : ℝ))\n      (cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) inverse * Q *\n        cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) inverse) *\n    cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) inverse\n\n/-- Both spectral inequalities in Lin's Example 3.6, using zero-based indices.\nThe Hermitian proofs are witnesses for the two eigenvalue expressions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ),\n    (fromBlocks A X Xᴴ B).PosSemidef →\n    ∀ j : Fin n,\n      let P := LinPsiExample36.psi A\n      let Q := LinPsiExample36.psi B\n      let index : Fin (Fintype.card (Fin n)) := ⟨j.val, by simpa using j.isLt⟩\n      ∀ (hSum : (P + Q).IsHermitian)\n        (hMean : (LinPsiExample36.geometricMean P Q).IsHermitian),\n        (2 * LinPsiExample36.singularValue (LinPsiExample36.psi X) index ≤\n          hSum.eigenvalues₀ index) ∧\n        (LinPsiExample36.singularValue (LinPsiExample36.psi X) index ≤\n          hMean.eigenvalues₀ index)\n",
+    "state": "preparing",
+    "target_digest": "ac8619193c8cc5bae46333c46ed173525dcafbf30b4cec7529653742059fc615"
+  },
+  "target_id": "proposition"
+}
